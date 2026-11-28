@@ -1,40 +1,46 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     id("com.android.application")
     id("kotlin-android")
-    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
+    // Flutter plugin must be applied after Android and Kotlin plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+val flutterCompileSdk = flutter.compileSdkVersion
+val flutterNdkVersion = flutter.ndkVersion
+val flutterTargetSdk = flutter.targetSdkVersion
+val flutterVersionCode = flutter.versionCode
+val flutterVersionName = flutter.versionName
+
 android {
     namespace = "com.heritage.heritage_reconstructor"
-    compileSdk = flutter.compileSdkVersion
-    ndkVersion = flutter.ndkVersion
+    compileSdk = flutterCompileSdk
+    ndkVersion = flutterNdkVersion
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_17.toString()
-    }
-
     defaultConfig {
         applicationId = "com.heritage.heritage_reconstructor"
-        // 24 = Android 7.0. ARCore (needed for AR) also requires Android 7.0 or newer.
         minSdk = 24
-        targetSdk = flutter.targetSdkVersion
-        versionCode = flutter.versionCode
-        versionName = flutter.versionName
+        targetSdk = flutterTargetSdk
+        versionCode = flutterVersionCode
+        versionName = flutterVersionName
     }
 
     buildTypes {
         release {
-            // Student project: the release APK is signed with the debug key so that
-            // `flutter build apk --release` works out of the box. For a Play Store release
-            // create a real keystore (see README, "Building the APK").
             signingConfig = signingConfigs.getByName("debug")
         }
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = JvmTarget.JVM_17
     }
 }
 

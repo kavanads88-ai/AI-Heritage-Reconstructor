@@ -183,14 +183,13 @@ class _ViewerBodyState extends State<_ViewerBody> {
   }
 
   Widget _problem(Object? error, Monument m) {
-    final bool missing = error is ApiException && error.kind == ApiErrorKind.notFound;
-    if (missing) {
+    if (error is ApiException && error.kind == ApiErrorKind.notFound) {
       return ListView(
         children: <Widget>[
           EmptyState(
             icon: Icons.view_in_ar_outlined,
             title: 'No 3D model for ${m.name} yet',
-            message: '${(error as ApiException).message}\n\nThe 3D model is a curated asset prepared by the '
+            message: '${error.message}\n\nThe 3D model is a curated asset prepared by the '
                 'project team (for example in Blender and exported as .glb). It is not generated '
                 'automatically.',
             action: AppButton(label: 'Check again', icon: Icons.refresh, expand: false, onPressed: _reload),
