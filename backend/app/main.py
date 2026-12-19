@@ -13,7 +13,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from .config import get_settings
-from .routers import assets, damage, health, identify, monuments, predict
+from .routers import assets, damage, health, history, identify, monuments, predict, restoration
 
 
 def create_app() -> FastAPI:
@@ -43,6 +43,8 @@ def create_app() -> FastAPI:
     app.include_router(identify.router)
     app.include_router(damage.router)
     app.include_router(predict.router)
+    app.include_router(history.router)
+    app.include_router(restoration.router)
     app.include_router(assets.router)
 
     (settings.static_dir / "images").mkdir(parents=True, exist_ok=True)

@@ -83,6 +83,50 @@ class HeritageApi {
         return ComparisonInfo.fromJson(_asMap(json));
       });
 
+  Future<RestorationResult> restoreImage(
+    Uint8List imageBytes,
+    Uint8List maskBytes, {
+    String filename = 'photo.jpg',
+    String? description,
+  }) =>
+      _guard<RestorationResult>(() async {
+        final http.MultipartRequest req = http.MultipartRequest('POST', _uri('/restore'))
+          ..files.add(http.MultipartFile.fromBytes('image', imageBytes, filename: filename))
+          ..files.add(http.MultipartFile.fromBytes('mask', maskBytes, filename: 'mask.png'));
+        if (description != null) {
+          req.fields['description'] = description;
+        }
+        final http.StreamedResponse streamed = await _client.send(req).timeout(uploadTimeout);
+        final http.Response res = await http.Response.fromStream(streamed).timeout(uploadTimeout);
+        final Object? json = _decode(res);
+        return RestorationResult.fromJson(_asMap(json));
+      });
+
+  Future<List<RestorationResult>> getRestorations() => _guard<List<RestorationResult>>(() async {
+        final Object? json = _decode(await _get('/restorations'));
+        if (json is! List<dynamic>) {
+          throw const ApiException(ApiErrorKind.invalidResponse, 'The server sent an unexpected response.');
+        }
+        return json
+            .map<RestorationResult>((dynamic e) => RestorationResult.fromJson(e as Map<String, dynamic>))
+            .toList();
+      });
+
+  Future<List<ScanHistoryRecord>> getScanHistory() => _guard<List<ScanHistoryRecord>>(() async {
+        final Object? json = _decode(await _get('/history'));
+        if (json is! List<dynamic>) {
+          throw const ApiException(ApiErrorKind.invalidResponse, 'The server sent an unexpected response.');
+        }
+        return json
+            .map<ScanHistoryRecord>((dynamic e) => ScanHistoryRecord.fromJson(e as Map<String, dynamic>))
+            .toList();
+      });
+
+  Future<void> clearScanHistory() => _guard<void>(() async {
+        final http.Response res = await _client.delete(_uri('/history')).timeout(timeout);
+        _decode(res);
+      });
+
   /// Downloads the GLB. A 404 becomes an [ApiException] with the server's helpful message.
   Future<Uint8List> downloadModel(String id) => _guard<Uint8List>(() async {
         final http.Response res = await _client.get(_uri('/models/$id')).timeout(downloadTimeout);

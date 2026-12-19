@@ -163,3 +163,81 @@ class HealthStatus {
         mockEnabled: m['mock_identify_enabled'] == true,
       );
 }
+
+class RestorationResult {
+  const RestorationResult({
+    required this.id,
+    required this.timestamp,
+    required this.originalFilename,
+    required this.originalImageUrl,
+    required this.maskImageUrl,
+    required this.restoredImageUrl,
+    required this.restorationMethod,
+    required this.processingTimeSeconds,
+    required this.description,
+  });
+
+  final int id;
+  final String timestamp;
+  final String originalFilename;
+  final String originalImageUrl;
+  final String maskImageUrl;
+  final String restoredImageUrl;
+  final String restorationMethod;
+  final double processingTimeSeconds;
+  final String description;
+
+  factory RestorationResult.fromJson(Map<String, dynamic> m) => RestorationResult(
+        id: (m['id'] as num).toInt(),
+        timestamp: (m['timestamp'] as String?) ?? '',
+        originalFilename: (m['original_filename'] as String?) ?? 'photo.jpg',
+        originalImageUrl: (m['original_image_url'] as String?) ?? '',
+        maskImageUrl: (m['mask_image_url'] as String?) ?? '',
+        restoredImageUrl: (m['restored_image_url'] as String?) ?? '',
+        restorationMethod: (m['restoration_method'] as String?) ?? 'LaMa (Large Mask Inpainting) - PyTorch CPU',
+        processingTimeSeconds: (m['processing_time_seconds'] as num?)?.toDouble() ?? 0.0,
+        description: (m['description'] as String?) ?? 'Stone Chariot Restoration',
+      );
+}
+
+class ScanHistoryRecord {
+  const ScanHistoryRecord({
+    required this.id,
+    required this.timestamp,
+    required this.filename,
+    required this.prediction,
+    required this.confidenceScore,
+    required this.confidencePercentage,
+    required this.isValidMonument,
+    this.damageAreaPercent,
+    this.regionsFound,
+    this.disclaimer,
+    this.thumbnailB64,
+  });
+
+  final int id;
+  final String timestamp;
+  final String filename;
+  final String prediction;
+  final double confidenceScore;
+  final String confidencePercentage;
+  final bool isValidMonument;
+  final double? damageAreaPercent;
+  final int? regionsFound;
+  final String? disclaimer;
+  final String? thumbnailB64;
+
+  factory ScanHistoryRecord.fromJson(Map<String, dynamic> m) => ScanHistoryRecord(
+        id: (m['id'] as num).toInt(),
+        timestamp: (m['timestamp'] as String?) ?? '',
+        filename: (m['filename'] as String?) ?? 'scanned_photo.jpg',
+        prediction: (m['prediction'] as String?) ?? 'Unknown Monument',
+        confidenceScore: (m['confidence_score'] as num?)?.toDouble() ?? 0.0,
+        confidencePercentage: (m['confidence_percentage'] as String?) ?? '0%',
+        isValidMonument: m['is_valid_monument'] == true,
+        damageAreaPercent: (m['damage_area_percent'] as num?)?.toDouble(),
+        regionsFound: (m['regions_found'] as num?)?.toInt(),
+        disclaimer: m['disclaimer'] as String?,
+        thumbnailB64: m['thumbnail_b64'] as String?,
+      );
+}
