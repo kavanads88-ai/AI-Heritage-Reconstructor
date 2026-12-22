@@ -1,15 +1,11 @@
 # Compiled class file
 *.class
-
 # Log file
 *.log
-
 # BlueJ files
 *.ctxt
-
 # Mobile Tools for Java (J2ME)
 .mtj.tmp/
-
 # Package Files #
 *.jar
 *.war
@@ -18,7 +14,30 @@
 *.zip
 *.tar.gz
 *.rar
-
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+# Environment and secrets
+.env
+.env.*
+!.env.example
+# Node
+node_modules/
+# IDE files
+.idea/
+# Large downloaded AI models
+backend/ai_models/*.pt
+# Local databases
+backend/*.db
+# Generated build reports
+mobile_app/android/build/reports/
+# Unused duplicate and backup images
+backend/static/images/stone_chariot_present.jpg.png
+backend/static/images/stone_chariot_reconstruction.jpg.png
+backend/static/images/stone_chariot_present_Backup.jpg
+backend/static/images/stone_chariot_reconstruction_Backup.jpg
